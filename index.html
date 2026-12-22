@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130f">
+  <title>Finansman Karşılaştırıcı</title>
+  <meta name="description" content="Faizsiz finansman sistemi ile banka kredisini enflasyon ve teslim süresini de hesaba katarak karşılaştırın.">
+  <style>
+    :root{--bg:#07130f;--panel:#0d2019;--panel2:#102820;--line:#244238;--text:#f3f7f5;--muted:#a8bbb3;--green:#45e08d;--green2:#b8ffcf;--orange:#ffb05a;--blue:#66b7ff;--red:#ff7c77;--shadow:0 24px 80px #0006}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% -10%,#184c36 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.top{padding:34px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--green);color:#062015;font-size:22px;box-shadow:0 10px 30px #45e08d33}.badge{border:1px solid var(--line);background:#ffffff08;color:var(--muted);padding:8px 12px;border-radius:999px;font-size:.85rem}
+    .hero{padding:38px 0 34px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:end}.eyebrow{color:var(--green);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}.hero h1{font-size:clamp(2.4rem,6vw,5.3rem);line-height:.98;letter-spacing:-.055em;margin:13px 0 20px;max-width:840px}.hero h1 span{color:var(--green2)}.hero p{color:var(--muted);font-size:1.08rem;max-width:680px;margin:0}.hero-note{border-left:2px solid var(--green);padding:3px 0 3px 18px;color:var(--muted)}.hero-note strong{color:var(--text);display:block;font-size:1.15rem;margin-bottom:4px}
+    .layout{display:grid;grid-template-columns:390px 1fr;gap:22px;padding-bottom:70px}.card{background:linear-gradient(145deg,#10251d,#0b1b15);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.controls{padding:22px;align-self:start;position:sticky;top:16px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section-title h2{font-size:1.15rem;margin:0}.reset{border:0;background:none;color:var(--green);font-weight:700;padding:5px}
+    .field{margin-bottom:17px}.field label{display:flex;justify-content:space-between;gap:10px;color:#d8e3de;font-size:.9rem;margin-bottom:7px}.field label small{color:var(--muted)}.input{display:flex;align-items:center;background:#06110d;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s}.input:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #45e08d1a}.input input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:white;padding:12px 13px}.unit{padding-right:13px;color:var(--muted);white-space:nowrap}.range{width:100%;accent-color:var(--green)}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;background:#071610;border:1px solid var(--line);border-radius:13px;margin:3px 0 18px}.toggle-row span{font-size:.9rem}.toggle{width:48px;height:27px;border:0;border-radius:99px;background:#34483f;padding:3px;transition:.2s}.toggle i{display:block;width:21px;height:21px;border-radius:50%;background:white;transition:.2s}.toggle.on{background:var(--green)}.toggle.on i{transform:translateX(21px)}
+    .results{display:grid;gap:18px}.verdict{padding:26px;background:linear-gradient(135deg,#164c35,#123327);position:relative;overflow:hidden}.verdict:after{content:"₺";position:absolute;right:24px;top:-32px;font-size:10rem;font-weight:900;color:#ffffff08}.verdict .kicker{color:#b8d7c8;font-size:.9rem}.verdict h2{font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.08;margin:8px 0 9px;max-width:650px}.verdict p{margin:0;color:#bdd0c7;max-width:700px}.verdict strong{color:var(--green2)}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}.option{padding:22px}.option-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.option h3{font-size:1.12rem;margin:0}.pill{padding:5px 9px;border-radius:999px;font-size:.78rem;font-weight:700}.pill.green{color:var(--green2);background:#45e08d18}.pill.blue{color:#b8ddff;background:#66b7ff18}.pill.orange{color:#ffd09f;background:#ffb05a18}.big-label{color:var(--muted);font-size:.85rem}.big{font-size:clamp(1.75rem,4vw,2.6rem);font-weight:850;letter-spacing:-.04em;margin:3px 0 20px}.line{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--line);color:var(--muted)}.line strong{color:var(--text);text-align:right}.line .warn{color:var(--orange)}
+    .planner{padding:22px}.planner-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}.planner h3{margin:0 0 4px}.planner p{margin:0;color:var(--muted);font-size:.9rem}.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.month{background:#071610;border:1px solid var(--line);border-radius:14px;padding:11px}.month.manual{border-color:#45e08d99}.month label{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-bottom:6px}.month em{font-style:normal;color:var(--green);font-size:.72rem}.month-input{display:flex;align-items:center}.month input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:white;font-weight:750;padding:2px 0}.month b{color:var(--muted);font-size:.8rem}.plan-summary{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:.88rem}.plan-summary strong{color:var(--text)}.clear-plan{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:8px 11px;white-space:nowrap}
+    .savings{padding:22px;background:linear-gradient(145deg,#2d2112,#171a13)}.savings-grid{display:grid;grid-template-columns:1.15fr repeat(3,1fr);gap:14px;align-items:end}.saving-copy h3{margin:0 0 6px}.saving-copy p{margin:0;color:var(--muted);font-size:.9rem}.saving-stat{background:#0d150f;border:1px solid #55442d;border-radius:15px;padding:14px}.saving-stat span{display:block;color:#c2b8a8;font-size:.8rem}.saving-stat strong{display:block;font-size:1.25rem;margin-top:4px;color:#fff1dd}.saving-stat.main strong{color:var(--orange);font-size:1.55rem}
+    .insight{padding:22px}.insight h3{margin:0 0 16px}.bars{display:grid;gap:16px}.bar-head{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}.bar-head span{color:var(--muted)}.track{height:12px;background:#06110d;border-radius:99px;overflow:hidden;margin-top:7px}.fill{height:100%;border-radius:99px;transition:width .35s}.fill.system{background:linear-gradient(90deg,#2cbf75,var(--green))}.fill.bank{background:linear-gradient(90deg,#408fd4,var(--blue))}.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.mini{background:#071610;border:1px solid var(--line);border-radius:15px;padding:15px}.mini span{display:block;color:var(--muted);font-size:.8rem}.mini strong{display:block;font-size:1.08rem;margin-top:5px}.mini strong.orange{color:var(--orange)}
+    .foot{color:var(--muted);font-size:.84rem;padding:18px 0 40px;border-top:1px solid var(--line)}
+    .delivery-check{background:#071610;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:16px}
+    .delivery-check h4{margin:0 0 9px;font-size:1rem}
+    .delivery-check dl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 9px}
+    .delivery-check dt{color:var(--muted);font-size:.875rem}
+    .delivery-check dd{margin:1px 0 0;font-weight:750}
+    .delivery-check #deliveryStatus{color:var(--green2);font-weight:650}
+    .delivery-check #deliveryStatus.pending{color:var(--orange)}
+    .month:focus-within{outline:2px solid var(--green);outline-offset:2px}
+    .rate-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+    .rate-period{appearance:none;color:var(--text);font:inherit;font-size:.875rem;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 15px center/5px 5px no-repeat,linear-gradient(135deg,var(--muted) 50%,transparent 50%) right 10px center/5px 5px no-repeat,#06110d;color-scheme:dark}
+    .rate-period:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .rate-equivalent{margin:5px 0 0;color:var(--muted);font-size:.875rem}
+    @media(max-width:920px){.hero{grid-template-columns:1fr}.hero-note{display:none}.layout{grid-template-columns:1fr}.controls{position:static}.compare{grid-template-columns:1fr}.explain{grid-template-columns:1fr 1fr}.month-grid{grid-template-columns:repeat(3,1fr)}.savings-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.wrap{width:min(100% - 20px,1180px)}.top{padding-top:20px}.badge{display:none}.hero{padding-top:22px}.hero h1{font-size:2.7rem}.controls,.option,.insight,.verdict,.planner,.savings{padding:18px}.explain{grid-template-columns:1fr}.big{font-size:2rem}.month-grid{grid-template-columns:repeat(2,1fr)}.planner-top{display:block}.clear-plan{margin-top:12px}.savings-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="wrap top"><div class="brand"><div class="logo">₺</div><span>NetKarar</span></div><div class="badge">Faiz • Vade • Enflasyon • Teslim Süresi</div></header>
+  <main class="wrap">
+    <section class="hero"><div><div class="eyebrow">Finansman karar aracı</div><h1>Hangisi gerçekten <span>daha mantıklı?</span></h1><p>Faizsiz finansman sistemini banka kredisiyle aynı tabloda karşılaştır. Bekleme süresini ve enflasyon kaynaklı fiyat artışını da hesaba kat.</p></div><div class="hero-note"><strong>Sadece taksite bakma.</strong>Parayı ne zaman aldığın ve o güne kadar fiyatın ne kadar arttığı sonucu değiştirebilir.</div></section>
+    <section class="layout">
+      <aside class="card controls">
+        <div class="section-title"><h2>Hesap bilgileri</h2><button class="reset" id="reset">Sıfırla</button></div>
+        <div class="field"><label for="amount">Finansman tutarı</label><div class="input"><input id="amount" type="number" min="10000" step="10000" value="1000000"><span class="unit">TL</span></div></div>
+        <div class="field"><label for="term">Toplam vade <small id="termOut">12 ay</small></label><input class="range" id="term" type="range" min="7" max="120" value="12"></div>
+        <div class="field"><label for="delivery">Planlanan teslim ayı <small id="deliveryOut">6. ay</small></label><input class="range" id="delivery" type="range" min="6" max="11" value="6"></div>
+        <div class="field"><label for="before">Teslimat için asgari ana para ödemesi</label><div class="input"><input id="before" type="number" min="0" max="100" step="0.01" value="45"><span class="unit">%</span></div></div>
+        <div class="field"><label for="fee">Organizasyon/dosya masrafı</label><div class="input"><input id="fee" type="number" min="0" max="100" step="0.1" value="7.5"><span class="unit">%</span></div></div>
+        <div class="field">
+          <label for="bankRate">Banka kredi faizi</label>
+          <div class="rate-field">
+            <div class="input"><input id="bankRate" type="number" min="0" max="20" step="0.01" value="3.43" aria-describedby="bankRateEquivalent"><span class="unit">%</span></div>
+            <select class="rate-period" id="bankRatePeriod" aria-label="Banka kredi faizinin dönemi"><option value="monthly">Aylık</option><option value="annual">Yıllık (nominal)</option></select>
+          </div>
+          <p class="rate-equivalent" id="bankRateEquivalent" hidden></p>
+        </div>
+        <div class="field">
+          <label for="savingRate">Birikim faizi</label>
+          <div class="rate-field">
+            <div class="input"><input id="savingRate" type="number" min="0" max="20" step="0.01" value="3.5" aria-describedby="savingRateEquivalent"><span class="unit">%</span></div>
+            <select class="rate-period" id="savingRatePeriod" aria-label="Birikim faizinin dönemi"><option value="monthly">Aylık</option><option value="annual">Yıllık (nominal)</option></select>
+          </div>
+          <p class="rate-equivalent" id="savingRateEquivalent" hidden></p>
+        </div>
+        <div class="field"><label for="inflation">Beklenen yıllık enflasyon</label><div class="input"><input id="inflation" type="number" min="0" max="500" step="0.1" value="30.08"><span class="unit">%</span></div></div>
+        <div class="toggle-row"><span>Alınacak ürünün fiyatı bugünden sabit</span><button class="toggle" id="fixed" type="button" aria-pressed="false"><i></i></button></div>
+      </aside>
+      <div class="results">
+        <section class="card planner">
+          <div class="planner-top"><div><h3>Ay ay ödeme planı</h3><p>İstediğin ayları değiştir. Boş kalan aylar, kalan tutarı otomatik paylaşır.</p></div><button class="clear-plan" id="clearPlan" type="button">Girişleri temizle</button></div>
+          <div class="delivery-check" role="status" aria-atomic="true">
+            <h4 id="deliveryCheckTitle">6. ayda teslimat şartı (%45)</h4>
+            <dl>
+              <div><dt>Gerekli ana para</dt><dd id="deliveryTarget">—</dd></div>
+              <div><dt>O aya kadar ödenen</dt><dd id="deliveryPaid">—</dd></div>
+              <div><dt>Eksik tutar</dt><dd id="deliveryShortfall">—</dd></div>
+            </dl>
+            <p id="deliveryStatus"></p>
+          </div>
+          <div class="month-grid" id="monthGrid"></div>
+          <div class="plan-summary"><span>Elle girilen: <strong id="manualTotal">—</strong></span><span>Otomatik dağıtılan: <strong id="autoTotal">—</strong></span><span id="planStatus"></span></div>
+        </section>
+        <section class="card verdict"><div class="kicker">Hesap sonucuna göre</div><h2 id="verdictTitle">Hesaplanıyor…</h2><p id="verdictText"></p></section>
+        <section class="compare">
+          <article class="card option"><div class="option-head"><h3>Faizsiz sistem</h3><span class="pill green" id="deliveryBadge">Gecikmeli teslim</span></div><div class="big-label">Toplam cebinden çıkacak</div><div class="big" id="systemTotal">—</div><div class="line"><span>Teslime kadar aylık ortalama</span><strong id="preMonthly">—</strong></div><div class="line"><span>Teslim sonrası aylık ortalama</span><strong id="postMonthly">—</strong></div><div class="line"><span>Organizasyon masrafı</span><strong id="feeAmount">—</strong></div><div class="line"><span>Teslim günündeki tahmini fiyat</span><strong class="warn" id="futurePrice">—</strong></div><div class="line"><span>Olası ek nakit ihtiyacı</span><strong class="warn" id="gap">—</strong></div></article>
+          <article class="card option"><div class="option-head"><h3>Banka kredisi</h3><span class="pill blue">Hemen teslim</span></div><div class="big-label">Toplam geri ödeme</div><div class="big" id="bankTotal">—</div><div class="line"><span>Aylık taksit</span><strong id="bankMonthly">—</strong></div><div class="line"><span>Toplam faiz farkı</span><strong id="bankCost">—</strong></div><div class="line"><span>Parayı alma zamanı</span><strong>Hemen</strong></div><div class="line"><span>Fiyat artışından etkilenme</span><strong>Yok</strong></div><div class="line"><span>Ek banka masrafları</span><strong>Hariç</strong></div></article>
+        </section>
+        <section class="card savings"><div class="savings-grid"><div class="saving-copy"><div class="option-head"><h3>Aynı ödemeleri biriktirsen</h3><span class="pill orange">Bileşik faiz</span></div><p>Her ayın ödemesi o ayın sonunda hesaba yatırılmış ve vade sonuna kadar aylık bileşik faiz kazanmış kabul edilir.</p></div><div class="saving-stat"><span>Toplam yatırılan</span><strong id="savingPrincipal">—</strong></div><div class="saving-stat"><span>Faiz kazancı</span><strong id="savingGain">—</strong></div><div class="saving-stat main"><span>Vade sonu birikim</span><strong id="savingFuture">—</strong></div></div></section>
+        <section class="card insight"><h3>Toplam ekonomik yük karşılaştırması</h3><div class="bars"><div><div class="bar-head"><span>Faizsiz sistem: masraf + olası fiyat farkı</span><strong id="systemBurdenLabel">—</strong></div><div class="track"><div class="fill system" id="systemBar"></div></div></div><div><div class="bar-head"><span>Banka: kredi faiz farkı</span><strong id="bankBurdenLabel">—</strong></div><div class="track"><div class="fill bank" id="bankBar"></div></div></div></div><div class="explain"><div class="mini"><span>Nominal ödeme farkı</span><strong id="nominalDiff">—</strong></div><div class="mini"><span>Bekleme kaynaklı fiyat artışı</span><strong class="orange" id="priceIncrease">—</strong></div><div class="mini"><span>İki seçenek arasındaki net fark</span><strong id="netDiff">—</strong></div></div></section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">Bu araç yaklaşık karşılaştırma yapar; banka tahsis ücreti, sigorta, ekspertiz, vergi, ara ödeme ve sözleşmeye özel koşullar dahil değildir. Enflasyon tahmini gelecekteki fiyatı garanti etmez.</footer>
+  <script>
+    const defaults={amount:1000000,term:12,delivery:6,before:45,fee:7.5,bankRate:3.43,bankRatePeriod:'monthly',savingRate:3.5,savingRatePeriod:'monthly',inflation:30.08};
+    const $=id=>document.getElementById(id);
+    const numberFormat=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2,useGrouping:false});
+    const rateFormat=new Intl.NumberFormat('tr-TR',{style:'percent',maximumFractionDigits:4});
+    const moneyFormat=new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0});
+    const exactMoneyFormat=new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',minimumFractionDigits:0,maximumFractionDigits:2});
+    const money=n=>moneyFormat.format(n);
+    const exactMoney=cents=>exactMoneyFormat.format(cents/100);
+    const sum=values=>values.reduce((total,value)=>total+value,0);
+    let fixed=false;
+    let manualPayments=[];
+    function val(id){return Math.max(0,Number($(id).value)||0)}
+    function monthlyRate(id){
+      const isAnnual=$(id+'Period').value==='annual';
+      const rate=val(id)/(isAnnual?1200:100);
+      $(id).max=isAnnual?240:20;
+      const equivalent=$(id+'Equivalent');
+      equivalent.hidden=!isAnnual;
+      equivalent.textContent=isAnnual?`Aylık karşılığı ${rateFormat.format(rate)}`:'';
+      return rate;
+    }
+    function paymentPlan(amountCents,term){
+      manualPayments=Array.from({length:term},(_,index)=>manualPayments[index]??null);
+      const manualTotal=sum(manualPayments.map(value=>value??0));
+      const empty=manualPayments.filter(value=>value===null).length;
+      const autoTotal=empty?Math.max(0,amountCents-manualTotal):0;
+      const share=empty?Math.floor(autoTotal/empty):0;
+      let remainder=autoTotal-share*empty;
+      const payments=manualPayments.map(value=>{
+        if(value!==null) return value;
+        if(remainder===0) return share;
+        remainder--;
+        return share+1;
+      });
+      return {payments,manualTotal,autoTotal,total:manualTotal+autoTotal};
+    }
+    function renderMonths(payments){
+      const grid=$('monthGrid');
+      if(grid.children.length!==payments.length){
+        grid.innerHTML=payments.map((_,index)=>`<div class="month"><label for="payment-${index}"><span>${index+1}. ay</span><em></em></label><div class="month-input"><input id="payment-${index}" inputmode="decimal" data-month="${index}" aria-label="${index+1}. ay ödemesi"><b>TL</b></div></div>`).join('');
+      }
+      Array.from(grid.children).forEach((row,index)=>{
+        const manual=manualPayments[index]!==null;
+        row.classList.toggle('manual',manual);
+        row.querySelector('em').textContent=manual?'Elle':'Otomatik';
+        const input=row.querySelector('input');
+        if(document.activeElement!==input) input.value=numberFormat.format(payments[index]/100);
+      });
+    }
+    $('monthGrid').addEventListener('change',event=>{
+      const input=event.target;
+      if(input.dataset.month===undefined) return;
+      const index=Number(input.dataset.month);
+      const raw=input.value.replace(/\s/g,'');
+      const normalized=raw.includes(',')||/^\d{1,3}(\.\d{3})+$/.test(raw)?raw.replace(/\./g,'').replace(',','.'):raw;
+      const cents=Math.round(Number(normalized)*100);
+      if(raw==='') manualPayments[index]=null;
+      else if(Number.isSafeInteger(cents)&&cents>=0) manualPayments[index]=cents;
+      calculate();
+      input.value=numberFormat.format(lastPayments[index]/100);
+    });
+    let lastPayments=[];
+
+    function calculate(){
+      const amountCents=Math.round(val('amount')*100);
+      const amount=amountCents/100;
+      const term=Math.max(7,Math.round(val('term')));
+      const delivery=Math.min(term-1,Math.max(6,Math.round(val('delivery'))));
+      $('delivery').max=term-1;
+      $('delivery').value=delivery;
+
+      const thresholdBasisPoints=Math.min(10000,Math.round(val('before')*100));
+      const target=Math.ceil(amountCents*thresholdBasisPoints/10000);
+      const plan=paymentPlan(amountCents,term);
+      lastPayments=plan.payments;
+      const paidByDelivery=sum(plan.payments.slice(0,delivery));
+      const shortfall=Math.max(0,target-paidByDelivery);
+      const planReady=amountCents>0&&plan.total===amountCents;
+      let actualDelivery=0;
+      if(planReady){
+        let cumulative=paidByDelivery;
+        actualDelivery=delivery;
+        while(cumulative<target&&actualDelivery<term){
+          cumulative+=plan.payments[actualDelivery];
+          actualDelivery++;
+        }
+      }
+
+      $('termOut').textContent=term+' ay';
+      $('deliveryOut').textContent=delivery+'. ay';
+      $('deliveryCheckTitle').textContent=`${delivery}. ayda teslimat şartı (%${numberFormat.format(thresholdBasisPoints/100)})`;
+      $('deliveryTarget').textContent=exactMoney(target);
+      $('deliveryPaid').textContent=exactMoney(paidByDelivery);
+      $('deliveryShortfall').textContent=exactMoney(shortfall);
+      $('deliveryStatus').classList.toggle('pending',!planReady||shortfall>0);
+      if(!planReady){
+        $('deliveryStatus').textContent='Teslim ayını hesaplamak için ödeme toplamını finansman tutarına eşitle.';
+      }else if(shortfall>0){
+        $('deliveryStatus').textContent=`${delivery}. ayda şart sağlanmıyor. Bu planla en erken ${actualDelivery}. ayda sağlanıyor.`;
+      }else{
+        $('deliveryStatus').textContent=`${delivery}. ayda teslimat şartı karşılanıyor.`;
+      }
+
+      renderMonths(plan.payments);
+      $('manualTotal').textContent=exactMoney(plan.manualTotal);
+      $('autoTotal').textContent=exactMoney(plan.autoTotal);
+      $('planStatus').style.color=plan.total===amountCents?'var(--green)':'var(--red)';
+      $('planStatus').textContent=plan.total>amountCents?'Ana parayı '+exactMoney(plan.total-amountCents)+' aştın':plan.total<amountCents?'Kalan ana para '+exactMoney(amountCents-plan.total):'Toplam '+exactMoney(plan.total);
+
+      const feePct=val('fee')/100,r=monthlyRate('bankRate'),sr=monthlyRate('savingRate'),infl=val('inflation')/100;
+      const feeAmount=amount*feePct;
+      const savingPrincipal=plan.total/100;
+      const systemTotal=savingPrincipal+feeAmount;
+      const bankMonthly=r===0?amount/term:amount*r*Math.pow(1+r,term)/(Math.pow(1+r,term)-1),bankTotal=bankMonthly*term,bankCost=bankTotal-amount;
+      const savingFuture=plan.payments.reduce((balance,payment)=>balance*(1+sr)+payment/100,0);
+      const savingGain=savingFuture-savingPrincipal;
+      const futurePrice=fixed?amount:amount*Math.pow(1+infl,actualDelivery/12);
+      const gap=Math.max(0,futurePrice-amount);
+      const systemBurden=feeAmount+gap,nominalDiff=bankTotal-systemTotal,netDiff=Math.abs(bankCost-systemBurden),systemWins=systemBurden<bankCost;
+      $('deliveryBadge').textContent=actualDelivery?`${actualDelivery}. ayda tahmini teslim`:'Planı tamamla';
+      $('systemTotal').textContent=planReady?money(systemTotal):'—';
+      const throughDelivery=sum(plan.payments.slice(0,actualDelivery))/100;
+      $('preMonthly').textContent=actualDelivery?money(throughDelivery/actualDelivery):'—';
+      $('postMonthly').textContent=actualDelivery&&actualDelivery<term?money((savingPrincipal-throughDelivery)/(term-actualDelivery)):'—';
+      $('feeAmount').textContent=money(feeAmount);
+      $('futurePrice').textContent=planReady?money(futurePrice):'—';
+      $('gap').textContent=planReady?money(gap):'—';
+      $('bankTotal').textContent=money(bankTotal);$('bankMonthly').textContent=money(bankMonthly);$('bankCost').textContent=money(bankCost);
+      $('systemBurdenLabel').textContent=planReady?money(systemBurden):'—';
+      $('bankBurdenLabel').textContent=money(bankCost);
+      $('nominalDiff').textContent=planReady?money(Math.abs(nominalDiff)):'—';
+      $('priceIncrease').textContent=planReady?money(gap):'—';
+      $('netDiff').textContent=planReady?money(netDiff):'—';
+      $('savingPrincipal').textContent=money(savingPrincipal);$('savingGain').textContent=money(savingGain);$('savingFuture').textContent=money(savingFuture);
+      const max=Math.max(planReady?systemBurden:0,bankCost,1);
+      $('systemBar').style.width=planReady?(systemBurden/max*100)+'%':'0%';
+      $('bankBar').style.width=(bankCost/max*100)+'%';
+      if(!planReady){
+        $('verdictTitle').textContent='Ödeme planını tamamla';
+        $('verdictText').textContent='Karşılaştırma için taksitlerin toplamı finansman tutarına eşit olmalı.';
+        return;
+      }
+      const verdict=netDiff<0.5?'İki seçeneğin tahmini maliyeti eşit.':`${systemWins?'Faizsiz sistem':'Banka kredisi'} yaklaşık ${money(netDiff)} daha avantajlı.`;
+      $('verdictTitle').textContent=verdict;
+      $('verdictText').textContent=`Fiyat farkı, ödeme planının teslimat şartını karşıladığı ${actualDelivery}. aya göre hesaplandı.`;
+    }
+    Object.keys(defaults).forEach(id=>{
+      const field=$(id);
+      field.addEventListener(field.tagName==='SELECT'?'change':'input',calculate);
+    });
+    $('fixed').onclick=()=>{fixed=!fixed;$('fixed').classList.toggle('on',fixed);$('fixed').setAttribute('aria-pressed',fixed);calculate()};
+    $('clearPlan').onclick=()=>{manualPayments=[];calculate()};
+    $('reset').onclick=()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);manualPayments=[];fixed=false;$('fixed').classList.remove('on');$('fixed').setAttribute('aria-pressed','false');calculate()};
+    calculate();
+  </script>
+</body>
+</html>
