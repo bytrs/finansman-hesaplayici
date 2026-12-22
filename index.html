@@ -31,6 +31,9 @@
     .rate-period{appearance:none;color:var(--text);font:inherit;font-size:.875rem;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) right 15px center/5px 5px no-repeat,linear-gradient(135deg,var(--muted) 50%,transparent 50%) right 10px center/5px 5px no-repeat,#06110d;color-scheme:dark}
     .rate-period:focus-visible{outline:2px solid var(--green);outline-offset:2px}
     .rate-equivalent{margin:5px 0 0;color:var(--muted);font-size:.875rem}
+    .bank-options{margin:0 0 17px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:#071610}
+    .bank-options summary{padding:11px 0;color:var(--blue);font-weight:700;cursor:pointer}
+    .bank-options .field-hint{margin:2px 0 12px;color:var(--muted);font-size:.875rem}
     @media(max-width:920px){.hero{grid-template-columns:1fr}.hero-note{display:none}.layout{grid-template-columns:1fr}.controls{position:static}.compare{grid-template-columns:1fr}.explain{grid-template-columns:1fr 1fr}.month-grid{grid-template-columns:repeat(3,1fr)}.savings-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:560px){.wrap{width:min(100% - 20px,1180px)}.top{padding-top:20px}.badge{display:none}.hero{padding-top:22px}.hero h1{font-size:2.7rem}.controls,.option,.insight,.verdict,.planner,.savings{padding:18px}.explain{grid-template-columns:1fr}.big{font-size:2rem}.month-grid{grid-template-columns:repeat(2,1fr)}.planner-top{display:block}.clear-plan{margin-top:12px}.savings-grid{grid-template-columns:1fr}}
   </style>
@@ -55,6 +58,18 @@
           </div>
           <p class="rate-equivalent" id="bankRateEquivalent" hidden></p>
         </div>
+        <details class="bank-options">
+          <summary>Banka masrafları ve vergiler</summary>
+          <p class="field-hint">Taksit dışında ödenen masrafları, teklifindeki toplam TL tutarlarıyla gir.</p>
+          <div class="field"><label for="bankOriginationFee">Tahsis ücreti (dosya masrafı)</label><div class="input"><input id="bankOriginationFee" type="number" min="0" step="0.01" value="0"><span class="unit">TL</span></div></div>
+          <div class="field"><label for="bankInsurance">Toplam sigorta primi</label><div class="input"><input id="bankInsurance" type="number" min="0" step="0.01" value="0"><span class="unit">TL</span></div></div>
+          <div class="field"><label for="bankCollateralFee">Ekspertiz, ipotek veya rehin</label><div class="input"><input id="bankCollateralFee" type="number" min="0" step="0.01" value="0"><span class="unit">TL</span></div></div>
+          <div class="field">
+            <label for="bankInterestTaxRate">Faiz üzerindeki BSMV + KKDF</label>
+            <div class="input"><input id="bankInterestTaxRate" type="number" min="0" step="0.01" value="0" aria-describedby="bankTaxHint"><span class="unit">%</span></div>
+            <p class="field-hint" id="bankTaxHint">Varsa, akdi faize eklenen oranların toplamını gir. Girdiğin faiz vergileri içeriyorsa %0 bırak.</p>
+          </div>
+        </details>
         <div class="field">
           <label for="savingRate">Birikim faizi</label>
           <div class="rate-field">
@@ -84,16 +99,31 @@
         <section class="card verdict"><div class="kicker">Hesap sonucuna göre</div><h2 id="verdictTitle">Hesaplanıyor…</h2><p id="verdictText"></p></section>
         <section class="compare">
           <article class="card option"><div class="option-head"><h3>Faizsiz sistem</h3><span class="pill green" id="deliveryBadge">Gecikmeli teslim</span></div><div class="big-label">Toplam cebinden çıkacak</div><div class="big" id="systemTotal">—</div><div class="line"><span>Teslime kadar aylık ortalama</span><strong id="preMonthly">—</strong></div><div class="line"><span>Teslim sonrası aylık ortalama</span><strong id="postMonthly">—</strong></div><div class="line"><span>Organizasyon masrafı</span><strong id="feeAmount">—</strong></div><div class="line"><span>Teslim günündeki tahmini fiyat</span><strong class="warn" id="futurePrice">—</strong></div><div class="line"><span>Olası ek nakit ihtiyacı</span><strong class="warn" id="gap">—</strong></div></article>
-          <article class="card option"><div class="option-head"><h3>Banka kredisi</h3><span class="pill blue">Hemen teslim</span></div><div class="big-label">Toplam geri ödeme</div><div class="big" id="bankTotal">—</div><div class="line"><span>Aylık taksit</span><strong id="bankMonthly">—</strong></div><div class="line"><span>Toplam faiz farkı</span><strong id="bankCost">—</strong></div><div class="line"><span>Parayı alma zamanı</span><strong>Hemen</strong></div><div class="line"><span>Fiyat artışından etkilenme</span><strong>Yok</strong></div><div class="line"><span>Ek banka masrafları</span><strong>Hariç</strong></div></article>
+          <article class="card option">
+            <div class="option-head"><h3>Banka kredisi</h3><span class="pill blue">Hemen teslim</span></div>
+            <div class="big-label">Taksitler ve masraflar dahil toplam ödeme</div>
+            <div class="big" id="bankTotal">—</div>
+            <div class="line"><span>Aylık taksit</span><strong id="bankMonthly">—</strong></div>
+            <div class="line"><span>Toplam faiz</span><strong id="bankInterestAmount">—</strong></div>
+            <div class="line"><span>Faiz üzerindeki vergi ve fon</span><strong id="bankInterestTaxAmount">—</strong></div>
+            <div class="line"><span>Tahsis ücreti</span><strong id="bankOriginationAmount">—</strong></div>
+            <div class="line"><span>Sigorta primi</span><strong id="bankInsuranceAmount">—</strong></div>
+            <div class="line"><span>Ekspertiz, ipotek veya rehin</span><strong id="bankCollateralAmount">—</strong></div>
+            <div class="line"><span>Ana para dışındaki toplam maliyet</span><strong id="bankCost">—</strong></div>
+          </article>
         </section>
         <section class="card savings"><div class="savings-grid"><div class="saving-copy"><div class="option-head"><h3>Aynı ödemeleri biriktirsen</h3><span class="pill orange">Bileşik faiz</span></div><p>Her ayın ödemesi o ayın sonunda hesaba yatırılmış ve vade sonuna kadar aylık bileşik faiz kazanmış kabul edilir.</p></div><div class="saving-stat"><span>Toplam yatırılan</span><strong id="savingPrincipal">—</strong></div><div class="saving-stat"><span>Faiz kazancı</span><strong id="savingGain">—</strong></div><div class="saving-stat main"><span>Vade sonu birikim</span><strong id="savingFuture">—</strong></div></div></section>
-        <section class="card insight"><h3>Toplam ekonomik yük karşılaştırması</h3><div class="bars"><div><div class="bar-head"><span>Faizsiz sistem: masraf + olası fiyat farkı</span><strong id="systemBurdenLabel">—</strong></div><div class="track"><div class="fill system" id="systemBar"></div></div></div><div><div class="bar-head"><span>Banka: kredi faiz farkı</span><strong id="bankBurdenLabel">—</strong></div><div class="track"><div class="fill bank" id="bankBar"></div></div></div></div><div class="explain"><div class="mini"><span>Nominal ödeme farkı</span><strong id="nominalDiff">—</strong></div><div class="mini"><span>Bekleme kaynaklı fiyat artışı</span><strong class="orange" id="priceIncrease">—</strong></div><div class="mini"><span>İki seçenek arasındaki net fark</span><strong id="netDiff">—</strong></div></div></section>
+        <section class="card insight"><h3>Toplam ekonomik yük karşılaştırması</h3><div class="bars"><div><div class="bar-head"><span>Faizsiz sistem masrafı ve olası fiyat farkı</span><strong id="systemBurdenLabel">—</strong></div><div class="track"><div class="fill system" id="systemBar"></div></div></div><div><div class="bar-head"><span>Banka faizi, vergiler ve masraflar</span><strong id="bankBurdenLabel">—</strong></div><div class="track"><div class="fill bank" id="bankBar"></div></div></div></div><div class="explain"><div class="mini"><span>Nominal ödeme farkı</span><strong id="nominalDiff">—</strong></div><div class="mini"><span>Bekleme kaynaklı fiyat artışı</span><strong class="orange" id="priceIncrease">—</strong></div><div class="mini"><span>İki seçenek arasındaki net fark</span><strong id="netDiff">—</strong></div></div></section>
       </div>
     </section>
   </main>
-  <footer class="wrap foot">Bu araç yaklaşık karşılaştırma yapar; banka tahsis ücreti, sigorta, ekspertiz, vergi, ara ödeme ve sözleşmeye özel koşullar dahil değildir. Enflasyon tahmini gelecekteki fiyatı garanti etmez.</footer>
+  <footer class="wrap foot">Karşılaştırma, sabit taksitler ve girdiğin masraflar üzerinden nominal TL ile yapılır. Banka masrafları taksitlere yayılmadan toplam ödemeye eklenir. Mevduat stopajını hesaba katmak için net birikim faizini gir.</footer>
   <script>
-    const defaults={amount:1000000,term:12,delivery:6,before:45,fee:7.5,bankRate:3.43,bankRatePeriod:'monthly',savingRate:3.5,savingRatePeriod:'monthly',inflation:30.08};
+    const defaults={
+      amount:1000000,term:12,delivery:6,before:45,fee:7.5,
+      bankRate:3.43,bankRatePeriod:'monthly',bankOriginationFee:0,bankInsurance:0,bankCollateralFee:0,bankInterestTaxRate:0,
+      savingRate:3.5,savingRatePeriod:'monthly',inflation:30.08
+    };
     const $=id=>document.getElementById(id);
     const numberFormat=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2,useGrouping:false});
     const rateFormat=new Intl.NumberFormat('tr-TR',{style:'percent',maximumFractionDigits:4});
@@ -206,7 +236,19 @@
       const feeAmount=amount*feePct;
       const savingPrincipal=plan.total/100;
       const systemTotal=savingPrincipal+feeAmount;
-      const bankMonthly=r===0?amount/term:amount*r*Math.pow(1+r,term)/(Math.pow(1+r,term)-1),bankTotal=bankMonthly*term,bankCost=bankTotal-amount;
+      const bankOrigination=val('bankOriginationFee');
+      const bankInsurance=val('bankInsurance');
+      const bankCollateral=val('bankCollateralFee');
+      const bankTaxRate=val('bankInterestTaxRate')/100;
+      const rateWithTax=r*(1+bankTaxRate);
+      const bankMonthly=rateWithTax===0?amount/term:amount*rateWithTax/-Math.expm1(-term*Math.log1p(rateWithTax));
+      const bankInstallments=bankMonthly*term;
+      const interestWithTax=Math.max(0,bankInstallments-amount);
+      const bankInterest=interestWithTax/(1+bankTaxRate);
+      const bankInterestTax=interestWithTax-bankInterest;
+      const bankExtras=bankOrigination+bankInsurance+bankCollateral;
+      const bankTotal=bankInstallments+bankExtras;
+      const bankCost=interestWithTax+bankExtras;
       const savingFuture=plan.payments.reduce((balance,payment)=>balance*(1+sr)+payment/100,0);
       const savingGain=savingFuture-savingPrincipal;
       const futurePrice=fixed?amount:amount*Math.pow(1+infl,actualDelivery/12);
@@ -220,7 +262,14 @@
       $('feeAmount').textContent=money(feeAmount);
       $('futurePrice').textContent=planReady?money(futurePrice):'—';
       $('gap').textContent=planReady?money(gap):'—';
-      $('bankTotal').textContent=money(bankTotal);$('bankMonthly').textContent=money(bankMonthly);$('bankCost').textContent=money(bankCost);
+      $('bankTotal').textContent=money(bankTotal);
+      $('bankMonthly').textContent=money(bankMonthly);
+      $('bankInterestAmount').textContent=money(bankInterest);
+      $('bankInterestTaxAmount').textContent=money(bankInterestTax);
+      $('bankOriginationAmount').textContent=exactMoneyFormat.format(bankOrigination);
+      $('bankInsuranceAmount').textContent=exactMoneyFormat.format(bankInsurance);
+      $('bankCollateralAmount').textContent=exactMoneyFormat.format(bankCollateral);
+      $('bankCost').textContent=money(bankCost);
       $('systemBurdenLabel').textContent=planReady?money(systemBurden):'—';
       $('bankBurdenLabel').textContent=money(bankCost);
       $('nominalDiff').textContent=planReady?money(Math.abs(nominalDiff)):'—';
